@@ -44,13 +44,33 @@ The application provides four major ticket management modules: Incidents, Servic
 
 ## Application Screenshots
 
-The application includes the following interfaces:
+### 1. User Registration
 
-1. Dashboard - Displays ticket category summaries and recent tickets.
-2. Assigned to Me - Displays tickets assigned to the logged-in employee.
-3. User Management - Allows administrators to manage user accounts and roles.
-4. Ticket Management - Provides dedicated sections for different ticket categories.
+![User Registration](screenshots/00-sign-up.png)
 
+### 2. Admin Dashboard
+
+![Admin Dashboard](screenshots/01-admin-dashboard.png)
+
+### 3. Assigned Tickets
+
+![Assigned Tickets](screenshots/02-assigned-tickets.png)
+
+### 4. User Management
+
+![User Management](screenshots/03-user-management.png)
+
+### 5. Employee Dashboard
+
+![Employee Dashboard](screenshots/04-employee-dashboard.png)
+
+### 6. New Incident Form
+
+![New Incident Form](screenshots/05-new-incident-form.png)
+
+### 7. Problem Ticket Details
+
+![Problem Ticket Details](screenshots/06-problem-ticket-details.png)
 ## Project Structure
 
 ```text
