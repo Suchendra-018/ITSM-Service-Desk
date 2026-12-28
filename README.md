@@ -1,261 +1,217 @@
-﻿\# ITSM - IT Service Management System
+﻿# ITSM - IT Service Management System
 
+A web-based IT Service Management (ITSM) application designed to manage and track IT support operations through a centralized service desk.
 
+The application provides four major ticket management modules: Incidents, Service Requests, Problems, and Change Requests. It also includes user authentication, role-based access control, ticket assignment, and administrative user management.
 
-A web-based IT Service Management application for managing incidents, service requests, problems, and change requests through a centralized ticketing system.
+## Features
 
+### Ticket Management
+- Create and manage Incidents.
+- Handle Service Requests.
+- Track and manage Problems.
+- Manage Change Requests.
+- Generate unique ticket numbers automatically.
+- Assign tickets to employees.
+- Update ticket status and priority.
+- Search and filter tickets.
+- Add work notes and resolution details.
 
+### User Management
+- JWT-based authentication.
+- Role-based access control.
+- Three user roles: ADMIN, EMPLOYEE, and USER.
+- Admin can create and manage user accounts.
+- Admin can change user roles and deactivate accounts.
 
-\## Features
+### Dashboard
+- Separate dashboard views based on user access.
+- Summary cards for all four ticket categories.
+- Recent ticket information.
+- Dedicated pages for assigned tickets and personal tickets.
 
+## Technology Stack
 
+| Layer | Technologies |
+|---|---|
+| Backend | Java 17, Spring Boot 3.3.5 |
+| Frontend | HTML, CSS, JavaScript |
+| Security | Spring Security, JWT, BCrypt |
+| Database | H2, MySQL Connector |
+| ORM | Spring Data JPA, Hibernate |
+| Build Tool | Apache Maven |
+| API Testing | Postman |
 
-\- JWT-based user authentication.
+## Application Screenshots
 
-\- Role-based access control: ADMIN, EMPLOYEE, and USER.
+The application includes the following interfaces:
 
-\- Incident, Service Request, Problem, and Change Request management.
+1. Dashboard - Displays ticket category summaries and recent tickets.
+2. Assigned to Me - Displays tickets assigned to the logged-in employee.
+3. User Management - Allows administrators to manage user accounts and roles.
+4. Ticket Management - Provides dedicated sections for different ticket categories.
 
-\- Automatic unique ticket number generation.
-
-\- Ticket assignment and status management.
-
-\- Priority calculation using Impact and Urgency.
-
-\- Ticket search and filtering.
-
-\- Work notes and resolution details.
-
-\- Administrator user management.
-
-
-
-\## Technology Stack
-
-
-
-\- \*\*Backend:\*\* Java 17, Spring Boot 3.3.5
-
-\- \*\*API:\*\* Spring Web
-
-\- \*\*Security:\*\* Spring Security, JWT, BCrypt
-
-\- \*\*Persistence:\*\* Spring Data JPA, Hibernate
-
-\- \*\*Database:\*\* H2, MySQL connector
-
-\- \*\*Frontend:\*\* HTML, CSS, JavaScript
-
-\- \*\*Build Tool:\*\* Maven
-
-\- \*\*API Testing:\*\* Postman
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
-itsm-app/
-
-â”œâ”€â”€ postman/
-
-â”‚   â””â”€â”€ itsm.json
-
-â”œâ”€â”€ src/
-
-â”‚   â”œâ”€â”€ main/
-
-â”‚   â”‚   â”œâ”€â”€ java/itsm/
-
-â”‚   â”‚   â”‚   â””â”€â”€ App.java
-
-â”‚   â”‚   â””â”€â”€ resources/
-
-â”‚   â”‚       â”œâ”€â”€ application.properties
-
-â”‚   â”‚       â””â”€â”€ static/
-
-â”‚   â”‚           â”œâ”€â”€ app.js
-
-â”‚   â”‚           â”œâ”€â”€ index.html
-
-â”‚   â”‚           â””â”€â”€ style.css
-
-â”‚   â””â”€â”€ test/
-
-â”‚       â””â”€â”€ java/itsm/
-
-â”‚           â””â”€â”€ AppPriorityTest.java
-
-â”œâ”€â”€ pom.xml
-
-â””â”€â”€ README.md
-
+ITSM-Service-Desk/
+|
+|-- postman/
+|   |-- itsm.json
+|
+|-- src/
+|   |-- main/
+|   |   |-- java/
+|   |   |   |-- itsm/
+|   |   |       |-- App.java
+|   |   |
+|   |   |-- resources/
+|   |       |-- application.properties
+|   |       |-- static/
+|   |           |-- index.html
+|   |           |-- style.css
+|   |           |-- app.js
+|   |
+|   |-- test/
+|       |-- java/
+|           |-- itsm/
+|               |-- AppPriorityTest.java
+|
+|-- pom.xml
+|-- README.md
+|-- .gitignore
 ```
 
+The backend entities, repositories, security configuration, and controllers are organized within the main application file, `App.java`.
 
+## Requirements
 
-The backend entities, repositories, security configuration, and controllers are organized in `App.java`.
+Make sure the following software is installed:
 
+- JDK 17 or later
+- Apache Maven 3.6.3 or later
+- Git
+- Internet connection for downloading Maven dependencies
 
+## Getting Started
 
-\## Requirements
-
-
-
-\- JDK 17 or later
-
-\- Maven 3.6.3 or later
-
-\- Internet connection for Maven dependencies
-
-
-
-\## Run Locally
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the Repository
 
 ```bash
-
-git clone <YOUR\_GITHUB\_REPOSITORY\_URL>
-
-cd itsm-app
-
+git clone https://github.com/Suchendra-018/ITSM-Service-Desk.git
+cd ITSM-Service-Desk
 ```
 
+### 2. Configure Environment Variables
 
+The application uses environment variables for administrator credentials and JWT security.
 
-\### 2. Configure environment variables
-
-
-
-\*\*Windows PowerShell:\*\*
-
-
+**Windows PowerShell**
 
 ```powershell
-
-$env:ADMIN\_PASSWORD="your-strong-admin-password"
-
-$env:JWT\_SECRET="your-32-character-or-longer-secret"
-
+$env:ADMIN_PASSWORD="your-strong-admin-password"
+$env:JWT_SECRET="your-secret-key-at-least-32-characters-long"
 ```
 
-
-
-\*\*Linux/macOS:\*\*
-
-
+**Linux / macOS**
 
 ```bash
-
-export ADMIN\_PASSWORD='your-strong-admin-password'
-
-export JWT\_SECRET='your-32-character-or-longer-secret'
-
+export ADMIN_PASSWORD="your-strong-admin-password"
+export JWT_SECRET="your-secret-key-at-least-32-characters-long"
 ```
 
+Use your own secure values. Do not publish actual passwords or secret keys.
 
+### 3. Run the Application
 
-\### 3. Start the application
-
-
+From the project directory, execute:
 
 ```bash
-
 mvn spring-boot:run
-
 ```
 
+### 4. Access the Application
 
+Open your browser and visit:
 
-\### 4. Open the application
+http://localhost:8080
 
+The application will start on port 8080.
 
+## Database Configuration
 
-Visit: http://localhost:8080
+### H2 Database
 
+H2 is configured as the default file-based database.
 
-
-By default, the application uses an H2 file-based database stored in `./data`.
-
-
-
-\## Database Configuration
-
-
-
-To use MySQL, configure:
-
-
+Database location:
 
 ```text
-
-DB\_URL=jdbc:mysql://localhost:3306/itsm?createDatabaseIfNotExist=true
-
-DB\_USER=your\_mysql\_username
-
-DB\_PASSWORD=your\_mysql\_password
-
+./data/itsm
 ```
 
+### MySQL Configuration
 
+To use MySQL, configure the following environment variables:
 
-Ensure MySQL is running and the credentials are valid.
+```text
+DB_URL=jdbc:mysql://localhost:3306/itsm?createDatabaseIfNotExist=true
+DB_USER=your-username
+DB_PASSWORD=your-password
+```
 
+Make sure the MySQL server is running and the database credentials are correct.
 
+## API Testing with Postman
 
-\## API Testing
+A Postman collection is included in the repository.
 
+Collection location:
 
+```text
+postman/itsm.json
+```
 
-Import `postman/itsm.json` into Postman.
+Steps:
 
+1. Open Postman.
+2. Import the `itsm.json` collection.
+3. Configure the login credentials.
+4. Execute the Login request.
+5. Use the saved authentication token to test protected API endpoints.
 
+## Ticket Information
 
-Run the Login request with the configured credentials. The collection saves the authentication token for subsequent requests.
+The application supports four ticket categories:
 
+| Ticket Type | Prefix |
+|---|---|
+| Incident | INC |
+| Service Request | REQ |
+| Problem | PRB |
+| Change Request | CHG |
 
+Supported ticket statuses:
 
-\## Implementation Notes
+- Open
+- In Progress
+- Resolved
+- Closed
 
+Priority is calculated using Impact and Urgency and can also be manually overridden.
 
+## Security
 
-\- Ticket numbers use type-specific prefixes: INC, REQ, PRB, and CHG.
+- Passwords are stored using BCrypt hashing.
+- JWT is used for authentication.
+- Role-based authorization protects restricted endpoints.
+- Sensitive configuration is supplied through environment variables.
+- Local database files and generated build files are excluded through `.gitignore`.
 
-\- Ticket statuses include Open, In Progress, Resolved, and Closed.
+## Repository
 
-\- Related Records are maintained as a text field.
+GitHub: https://github.com/Suchendra-018/ITSM-Service-Desk
 
-\- User accounts can be deactivated instead of permanently deleted.
+## License
 
-\- Priority is calculated using an Impact and Urgency matrix and can be manually overridden.
-
-\- The frontend is served by the Spring Boot application.
-
-
-
-\## Security Notes
-
-
-
-\- Never commit passwords, JWT secrets, or database credentials.
-
-\- Configure sensitive values through environment variables.
-
-\- The local database and generated build files are excluded using `.gitignore`.
-
-
-
-\## License
-
-
-
-For educational and demonstration purposes.
+This project is developed for educational and demonstration purposes.
