@@ -1,0 +1,162 @@
+{
+ "info": {
+  "name": "ITSM",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}"
+   }
+  ]
+ },
+ "item": [
+  {
+   "name": "Login",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/auth/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"username\": \"admin\", \"password\": \"CHANGE_ME\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.collectionVariables.set('token',pm.response.json().token)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Reserve number",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/tickets/next-number?type=INC",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.collectionVariables.set('no',pm.response.json().ticketNo)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create incident",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/tickets",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"type\": \"INC\", \"title\": \"Email not working\", \"priority\": \"High\", \"ticketNo\": \"{{no}}\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.collectionVariables.set('id',pm.response.json().id)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List tickets",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/tickets?type=INC&q=email",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Get ticket",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/tickets/{{id}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Update ticket",
+   "request": {
+    "method": "PUT",
+    "url": "http://localhost:8080/api/tickets/{{id}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"status\": \"In Progress\", \"workNote\": \"Checking\"}"
+    }
+   }
+  },
+  {
+   "name": "Resolve",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/tickets/{{id}}/resolve",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"resolution\": \"Restarted mail service\"}"
+    }
+   }
+  },
+  {
+   "name": "Delete",
+   "request": {
+    "method": "DELETE",
+    "url": "http://localhost:8080/api/tickets/{{id}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  }
+ ]
+}
