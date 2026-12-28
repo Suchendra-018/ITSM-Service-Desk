@@ -208,9 +208,6 @@ Priority is calculated using Impact and Urgency and can also be manually overrid
 - Sensitive configuration is supplied through environment variables.
 - Local database files and generated build files are excluded through `.gitignore`.
 
-## Repository
-
-GitHub: https://github.com/Suchendra-018/ITSM-Service-Desk
 
 ## License
 
